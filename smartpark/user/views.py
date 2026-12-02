@@ -8,6 +8,7 @@ def user_register(request):
         full_name = request.POST.get('full_name')
         email = request.POST.get('email')
         password = request.POST.get('password')
+        vehicle_registration = request.POST.get('vehicle_registration')
 
         user = User()
         user.username = full_name
@@ -17,5 +18,6 @@ def user_register(request):
         profile_data = ProfileData()
         profile_data.user = user
         profile_data.full_name = full_name
+        profile_data.vehicle_registration = vehicle_registration
         profile_data.save()
     return render(request, 'register.html')
