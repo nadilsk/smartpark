@@ -640,5 +640,14 @@
     </div>
   </footer>
 
+  <form method="POST">
+    {% csrf_token %}
+    <input type="name" name="full_name">
+    <input type="email" name="email">
+    <input type="password" name="password">
+    <button type="submit">Submit</button>
+
+  </form>
+
 </body>
 </html>
