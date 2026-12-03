@@ -1,17 +1,617 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkPilot — Log in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8f9fa;
+      color: #111827;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .navbar {
+      width: 100%;
+      background-color: #ffffff;
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #f0f1f3;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #111827;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 26px;
+      height: 26px;
+      background-color: #c8f528;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #111827;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+    }
+
+    .nav-link {
+      color: #374151;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: #111827;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 16px;
+      background-color: #e5e7eb;
+    }
+
+    .signup-prompt {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #6b7280;
+    }
+
+    .signup-link {
+      color: #111827;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .user-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #4d7c0f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      margin-left: 4px;
+    }
+
+    /* Main Content */
+    .main-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 48px 20px 64px;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .login-card-content {
+      width: 100%;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      background-color: #eef2f6;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #4b5563;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #a3e635;
+    }
+
+    .hero-title {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: #111827;
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+
+    /* Floating-Label Style Input Cards */
+    .field-card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 10px 14px 12px;
+      margin-bottom: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field-card:focus-within {
+      border-color: #111827;
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.05);
+    }
+
+    .field-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .field-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6b7280;
+    }
+
+    .forgot-link {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #374151;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .forgot-link:hover {
+      color: #111827;
+    }
+
+    .input-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-icon {
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .field-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: #111827;
+      outline: none;
+    }
+
+    .field-input::placeholder {
+      color: #9ca3af;
+      font-weight: 400;
+    }
+
+    .toggle-password {
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .toggle-password:hover {
+      color: #111827;
+    }
+
+    /* Options Row */
+    .options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 0 22px;
+      font-size: 12.5px;
+    }
+
+    .remember-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #374151;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .remember-label input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: #111827;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .auto-sync-text {
+      font-size: 11.5px;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    /* Primary Submit Button */
+    .submit-btn {
+      width: 100%;
+      height: 48px;
+      background-color: #b9f31d;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: #ace614;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* Google Auth Button */
+    .google-btn {
+      width: 100%;
+      height: 48px;
+      margin-top: 12px;
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1f2937;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .google-btn:hover {
+      background-color: #f9fafb;
+      border-color: #d1d5db;
+    }
+
+    /* Rating Row */
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .stars {
+      color: #f59e0b;
+      letter-spacing: 1px;
+      font-size: 14px;
+    }
+
+    .rating-score {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    /* Footer */
+    .footer-wrapper {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .trust-bar {
+      background-color: #1f2428;
+      color: #e5e7eb;
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 11.5px;
+    }
+
+    .trust-title {
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      font-size: 10px;
+    }
+
+    .trust-items {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #f3f4f6;
+      font-weight: 500;
+    }
+
+    .trust-icon {
+      color: #b9f31d;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .bottom-bar {
+      background-color: #ffffff;
+      padding: 16px 40px;
+      border-top: 1px solid #f0f1f3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      color: #6b7280;
+    }
+
+    .bottom-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .bottom-links a {
+      color: #4b5563;
+      text-decoration: none;
+    }
+
+    .bottom-links a:hover {
+      color: #111827;
+    }
+
+    @media (max-width: 640px) {
+      .navbar,
+      .trust-bar,
+      .bottom-bar {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .nav-link.back-home,
+      .nav-divider {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 32px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <a href="/user/register/">Register</a>
-    <form method="POST">
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <a href="#" class="brand">
+      <span class="brand-icon">P</span>
+      <span>ParkPilot</span>
+    </a>
+
+    <div class="nav-actions">
+      <a href="#" class="nav-link back-home">Back to homepage</a>
+      <span class="nav-divider"></span>
+      <div class="signup-prompt">
+        <span>Don't have an account?</span>
+        <a href="/user/register/" class="signup-link">Sign up</a>
+        <span class="user-badge" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Center Login Form -->
+  <main class="main-container">
+    <div class="login-card-content">
+      <div class="pill-badge">
+        <span class="pill-dot"></span>
+        <span>DRIVER &amp; HOST ACCESS</span>
+      </div>
+
+      <h1 class="hero-title">Welcome back.</h1>
+      <p class="hero-subtitle">
+        Log in to manage your active reservations, saved spaces, and digital express parking passes.
+      </p>
+
+      <form method="POST">
         {% csrf_token %}
-        <input type="email" name="email">
-        <input type="password" name="password">
-        <button type="submit">Submit</button>
-    </form>
+
+        <div class="field-card">
+          <div class="field-top-row">
+            <label class="field-label" for="email">EMAIL ADDRESS</label>
+          </div>
+          <div class="input-inner">
+            <span class="input-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+              </svg>
+            </span>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="field-input"
+              placeholder="alex.driver@example.com"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field-card">
+          <div class="field-top-row">
+            <label class="field-label" for="password">PASSWORD</label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <div class="input-inner">
+            <span class="input-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="field-input"
+              placeholder="••••••••••••"
+              required
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              aria-label="Toggle password visibility"
+              onclick="const p = document.getElementById('password'); p.type = p.type === 'password' ? 'text' : 'password';"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="options-row">
+          <label class="remember-label">
+            <input type="checkbox" name="remember_me" />
+            <span>Keep me signed in</span>
+          </label>
+          <span class="auto-sync-text">ANPR Express Auto-Sync</span>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <span>Log in to ParkPilot</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+
+        <button type="button" class="google-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+      </form>
+
+      <div class="rating-row">
+        <span class="stars">★★★★★</span>
+        <span><span class="rating-score">4.9</span> from 18,400+ verified drivers</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-wrapper">
+    <div class="trust-bar">
+      <span class="trust-title">TRUSTED MOBILITY NETWORK</span>
+      <div class="trust-items">
+        <span class="trust-item">
+          <span class="trust-icon">✓</span>
+          <span>Secure encrypted login</span>
+        </span>
+        <span class="trust-item">
+          <span class="trust-icon">✓</span>
+          <span>Verified space inventory</span>
+        </span>
+        <span class="trust-item">
+          <span class="trust-icon">✓</span>
+          <span>Free flexible cancellation</span>
+        </span>
+        <span class="trust-item">
+          <span class="trust-icon">✓</span>
+          <span>24/7 Priority support</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <span>© 2025 ParkPilot Technologies Inc. All rights reserved.</span>
+      <div class="bottom-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
